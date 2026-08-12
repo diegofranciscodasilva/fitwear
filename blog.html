@@ -1,0 +1,261 @@
+<!-- Documento HTML5 com idioma definido como português do Brasil -->
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+    <!-- Define a codificação de caracteres como UTF-8 -->
+    <meta charset="UTF-8">
+    <!-- Configura a viewport para responsividade em dispositivos móveis -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Descrição para SEO explicando o propósito da loja -->
+    <meta name="description"
+        content="FitWear - Roupas fitness femininas confortáveis e resistentes para todas as idades. Leggings, tops, shorts e camisas com tecnologia e conforto.">
+    <!-- Palavras-chave relevantes para o negócio -->
+    <meta name="keywords" content="roupa fitness feminina, legging, top esportivo, shorts fitness, moda esportiva">
+    <!-- Cor da barra do navegador em dispositivos móveis, alinhada ao tema escuro -->
+    <meta name="theme-color" content="#0d0d0d">
+    <!-- Título da página exibido na aba do navegador -->
+    <title>FitWear | Moda Fitness Feminina Premium</title>
+    <!-- Ícone da aba do navegador -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><text y=%2220%22 font-size=%2220%22>💪</text></svg>">
+    <!-- Importa a folha de estilos principal do projeto -->
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- Link de pulo para o conteúdo principal, essencial para acessibilidade via teclado -->
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo</a>
+
+    <!-- Cabeçalho fixo com logo, navegação, ícones e alternância de tema -->
+    <header class="header">
+        <!-- Container interno que limita a largura e centraliza o conteúdo -->
+        <div class="header__container">
+
+            <!-- Logo da marca, também funciona como link para a home -->
+            <a href="index.html" class="header__logo" aria-label="FitWear - Página inicial">FitWear</a>
+
+            <!-- Navegação principal visível apenas em telas desktop -->
+            <nav class="header__nav" aria-label="Navegação principal">
+                <!-- Lista de links do menu principal -->
+                <ul class="header__nav-list">
+                    <!-- Link para a página inicial -->
+                    <li><a href="index.html" class="header__nav-link" aria-current="page">Home</a></li>
+                    <!-- Link para a página de catálogo -->
+                    <li><a href="catalogo.html" class="header__nav-link">Catálogo</a></li>
+                    <!-- Link âncora para a seção sobre a marca -->
+                    <li><a href="index.html#sobre" class="header__nav-link">Sobre</a></li>
+                    <!-- Link âncora para a seção de contato no rodapé -->
+                    <li><a href="index.html#contato" class="header__nav-link">Contato</a></li>
+                </ul>
+            </nav>
+
+            <!-- Grupo de ações do usuário: conta, carrinho e alternância de tema -->
+            <div class="header__actions">
+
+                <!-- Botão que alterna entre tema claro e escuro -->
+                <button id="theme-toggle" class="header__icon-btn" aria-label="Alternar tema claro e escuro"
+                    aria-pressed="true">
+                    <!-- Ícone de sol, exibido apenas no tema escuro (para indicar mudança para claro) -->
+                    <svg class="icon icon--sun" viewBox="0 0 24 24" width="20" height="20" fill="none"
+                        stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.2" y1="4.2" x2="5.6" y2="5.6" />
+                        <line x1="18.4" y1="18.4" x2="19.8" y2="19.8" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.2" y1="19.8" x2="5.6" y2="18.4" />
+                        <line x1="18.4" y1="5.6" x2="19.8" y2="4.2" />
+                    </svg>
+                    <!-- Ícone de lua, exibido apenas no tema claro (para indicar mudança para escuro) -->
+                    <svg class="icon icon--moon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"
+                        aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+                    </svg>
+                </button>
+
+                <!-- Link para a página da conta do usuário -->
+                <a href="conta.html" class="header__icon-btn" aria-label="Minha conta">
+                    <!-- Ícone de usuário representando a conta -->
+                    <svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
+                    </svg>
+                </a>
+
+                <!-- Link para a página do carrinho de compras -->
+                <a href="carrinho.html" class="header__icon-btn header__cart" aria-label="Ver carrinho de compras">
+                    <!-- Ícone de sacola representando o carrinho -->
+                    <svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="M3 6h18l-1.5 12.5a2 2 0 0 1-2 1.5H6.5a2 2 0 0 1-2-1.5L3 6z" />
+                        <path d="M8 6V4a4 4 0 0 1 8 0v2" />
+                    </svg>
+                    <!-- Contador de itens dentro do carrinho, atualizado via JavaScript -->
+                    <span id="cart-count" class="header__cart-count">0</span>
+                </a>
+
+                <!-- Botão hambúrguer visível apenas em telas mobile para abrir o menu lateral -->
+                <button id="hamburger-btn" class="header__hamburger" aria-label="Abrir menu de navegação"
+                    aria-expanded="false" aria-controls="mobile-menu">
+                    <!-- Ícone de três linhas representando o menu -->
+                    <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                </button>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Camada escura de sobreposição exibida atrás do menu mobile aberto -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Menu lateral mobile, escondido por padrão e controlado via JavaScript -->
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Navegação mobile">
+        <!-- Botão para fechar o menu lateral -->
+        <button id="close-menu-btn" class="mobile-menu__close" aria-label="Fechar menu de navegação">
+            <!-- Ícone de X representando o fechamento -->
+            <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                stroke-width="2" aria-hidden="true">
+                <line x1="6" y1="6" x2="18" y2="18" />
+                <line x1="6" y1="18" x2="18" y2="6" />
+            </svg>
+        </button>
+        <!-- Lista de links replicando a navegação principal para telas pequenas -->
+        <ul class="mobile-menu__list">
+            <li><a href="index.html" class="mobile-menu__link">Home</a></li>
+            <li><a href="catalogo.html" class="mobile-menu__link">Catálogo</a></li>
+            <li><a href="index.html#sobre" class="mobile-menu__link">Sobre</a></li>
+            <li><a href="index.html#contato" class="mobile-menu__link">Contato</a></li>
+        </ul>
+    </nav>
+
+    <!-- Conteúdo principal da página de blog -->
+    <main id="conteudo-principal">
+
+        <!-- Cabeçalho da página com trilha de navegação -->
+        <div class="page-header">
+            <h1 class="page-header__title">Blog FitWear</h1>
+            <p class="page-header__breadcrumb"><a href="index.html">Home</a> / Blog</p>
+        </div>
+
+        <!-- Grid de posts do blog -->
+        <div class="blog-grid">
+
+            <!-- Post do blog: dicas de treino -->
+            <a href="#" class="blog-card">
+                <img src="https://placehold.co/500x280/1f1f1f/f5f5f5?text=Treino"
+                    alt="Mulher treinando com roupas fitness" class="blog-card__image" loading="lazy">
+                <div class="blog-card__body">
+                    <h2 class="blog-card__title">5 dicas para escolher a legging ideal</h2>
+                    <p class="blog-card__excerpt">Descubra como identificar tecido, caimento e compressão certos para o
+                        seu tipo de treino.</p>
+                </div>
+            </a>
+
+            <!-- Post do blog: cuidados com as peças -->
+            <a href="#" class="blog-card">
+                <img src="https://placehold.co/500x280/1f1f1f/f5f5f5?text=Cuidados" alt="Roupas fitness dobradas"
+                    class="blog-card__image" loading="lazy">
+                <div class="blog-card__body">
+                    <h2 class="blog-card__title">Como lavar suas roupas fitness sem estragar</h2>
+                    <p class="blog-card__excerpt">Aprenda a preservar a elasticidade e a cor das suas peças por mais
+                        tempo.</p>
+                </div>
+            </a>
+
+            <!-- Post do blog: moda para todas as idades -->
+            <a href="#" class="blog-card">
+                <img src="https://placehold.co/500x280/1f1f1f/f5f5f5?text=Moda+Fit"
+                    alt="Grupo de mulheres de diferentes idades treinando" class="blog-card__image" loading="lazy">
+                <div class="blog-card__body">
+                    <h2 class="blog-card__title">Moda fitness não tem idade certa</h2>
+                    <p class="blog-card__excerpt">Veja como montar looks confortáveis e estilosos em qualquer fase da
+                        vida.</p>
+                </div>
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- Rodapé do site com informações institucionais -->
+    <footer class="footer" id="contato">
+        <!-- Container interno do rodapé organizado em colunas -->
+        <div class="footer__container">
+
+            <!-- Coluna com marca e descrição curta -->
+            <div class="footer__col">
+                <p class="footer__logo">FitWear</p>
+                <p class="footer__text">Moda fitness feminina com conforto, resistência e estilo para todas as idades.
+                </p>
+            </div>
+
+            <!-- Coluna de links úteis -->
+            <div class="footer__col">
+                <h3 class="footer__heading">Links Úteis</h3>
+                <ul class="footer__list">
+                    <li><a href="index.html" class="footer__link">Home</a></li>
+                    <li><a href="catalogo.html" class="footer__link">Catálogo</a></li>
+                    <li><a href="blog.html" class="footer__link">Blog</a></li>
+                    <li><a href="carrinho.html" class="footer__link">Carrinho</a></li>
+                </ul>
+            </div>
+
+            <!-- Coluna de contato -->
+            <div class="footer__col">
+                <h3 class="footer__heading">Contato</h3>
+                <address class="footer__address">
+                    <p>contato@fitwear.com.br</p>
+                    <p>(11) 99999-0000</p>
+                </address>
+            </div>
+
+            <!-- Coluna de redes sociais e pagamento -->
+            <div class="footer__col">
+                <h3 class="footer__heading">Siga-nos</h3>
+                <div class="footer__social">
+                    <a href="#" class="footer__link" aria-label="Instagram da FitWear">Instagram</a>
+                    <a href="#" class="footer__link" aria-label="TikTok da FitWear">TikTok</a>
+                </div>
+                <h3 class="footer__heading footer__heading--spaced">Pagamento</h3>
+                <p class="footer__text">Pix, Cartão de Crédito e Boleto</p>
+            </div>
+
+        </div>
+        <!-- Linha de copyright ao final do rodapé -->
+        <p class="footer__copyright">© 2026 FitWear. Feito com ❤️ por <a
+                href="https://diegofranciscodasilva.github.io/DiegoPortfolio/" target="blank">Diego.</a></p>
+    </footer>
+
+    <!-- Botão flutuante fixo que direciona para o WhatsApp da loja -->
+    <a href="https://wa.me/5511999990000" target="_blank" rel="noopener noreferrer" class="whatsapp-float"
+        aria-label="Falar com a FitWear no WhatsApp">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+            <path
+                d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 20 12a8 8 0 0 1-8 8z" />
+        </svg>
+    </a>
+
+    <!-- Botão flutuante que aparece ao rolar a página, levando de volta ao topo -->
+    <button id="scroll-top-btn" class="scroll-top" aria-label="Voltar ao topo da página">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5" />
+            <polyline points="5 12 12 5 19 12" />
+        </svg>
+    </button>
+
+    <!-- Importa o arquivo JavaScript principal ao final do body para não bloquear a renderização -->
+    <script src="./assets/js/script.js" defer></script>
+</body>
+
+</html>

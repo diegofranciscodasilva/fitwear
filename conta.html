@@ -1,0 +1,314 @@
+<!-- Documento HTML5 com idioma definido como português do Brasil -->
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+    <!-- Define a codificação de caracteres como UTF-8 -->
+    <meta charset="UTF-8">
+    <!-- Configura a viewport para responsividade em dispositivos móveis -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Descrição para SEO explicando o propósito da página -->
+    <meta name="description"
+        content="Crie sua conta na FitWear e tenha acesso a ofertas exclusivas, histórico de pedidos e checkout mais rápido.">
+    <!-- Cor da barra do navegador em dispositivos móveis, alinhada ao tema escuro -->
+    <meta name="theme-color" content="#0d0d0d">
+    <!-- Título da página exibido na aba do navegador -->
+    <title>Criar Conta | FitWear</title>
+    <!-- Ícone da aba do navegador -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><text y=%2220%22 font-size=%2220%22>💪</text></svg>">
+    <!-- Importa a folha de estilos principal do projeto -->
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- Link de pulo para o conteúdo principal, essencial para acessibilidade via teclado -->
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo</a>
+
+    <!-- Cabeçalho fixo idêntico ao restante do site, para manter consistência de navegação -->
+    <header class="header">
+        <!-- Container interno que limita a largura e centraliza o conteúdo -->
+        <div class="header__container">
+
+            <!-- Logo da marca, também funciona como link para a home -->
+            <a href="index.html" class="header__logo" aria-label="FitWear - Página inicial">FitWear</a>
+
+            <!-- Navegação principal visível apenas em telas desktop -->
+            <nav class="header__nav" aria-label="Navegação principal">
+                <!-- Lista de links do menu principal -->
+                <ul class="header__nav-list">
+                    <li><a href="index.html" class="header__nav-link">Home</a></li>
+                    <li><a href="catalogo.html" class="header__nav-link">Catálogo</a></li>
+                    <li><a href="index.html#sobre" class="header__nav-link">Sobre</a></li>
+                    <li><a href="index.html#contato" class="header__nav-link">Contato</a></li>
+                </ul>
+            </nav>
+
+            <!-- Grupo de ações do usuário: conta, carrinho e alternância de tema -->
+            <div class="header__actions">
+
+                <!-- Botão que alterna entre tema claro e escuro -->
+                <button id="theme-toggle" class="header__icon-btn" aria-label="Alternar tema claro e escuro"
+                    aria-pressed="true">
+                    <!-- Ícone de sol, exibido apenas no tema escuro -->
+                    <svg class="icon icon--sun" viewBox="0 0 24 24" width="20" height="20" fill="none"
+                        stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.2" y1="4.2" x2="5.6" y2="5.6" />
+                        <line x1="18.4" y1="18.4" x2="19.8" y2="19.8" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.2" y1="19.8" x2="5.6" y2="18.4" />
+                        <line x1="18.4" y1="5.6" x2="19.8" y2="4.2" />
+                    </svg>
+                    <!-- Ícone de lua, exibido apenas no tema claro -->
+                    <svg class="icon icon--moon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"
+                        aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+                    </svg>
+                </button>
+
+                <!-- Link para a página da conta do usuário, marcado como página atual -->
+                <a href="cadastro.html" class="header__icon-btn" aria-label="Minha conta" aria-current="page">
+                    <svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
+                    </svg>
+                </a>
+
+                <!-- Link para a página do carrinho de compras -->
+                <a href="carrinho.html" class="header__icon-btn header__cart" aria-label="Ver carrinho de compras">
+                    <svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="M3 6h18l-1.5 12.5a2 2 0 0 1-2 1.5H6.5a2 2 0 0 1-2-1.5L3 6z" />
+                        <path d="M8 6V4a4 4 0 0 1 8 0v2" />
+                    </svg>
+                    <span id="cart-count" class="header__cart-count">0</span>
+                </a>
+
+                <!-- Botão hambúrguer visível apenas em telas mobile para abrir o menu lateral -->
+                <button id="hamburger-btn" class="header__hamburger" aria-label="Abrir menu de navegação"
+                    aria-expanded="false" aria-controls="mobile-menu">
+                    <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                </button>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Camada escura de sobreposição exibida atrás do menu mobile aberto -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Menu lateral mobile, escondido por padrão e controlado via JavaScript -->
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Navegação mobile">
+        <!-- Botão para fechar o menu lateral -->
+        <button id="close-menu-btn" class="mobile-menu__close" aria-label="Fechar menu de navegação">
+            <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                stroke-width="2" aria-hidden="true">
+                <line x1="6" y1="6" x2="18" y2="18" />
+                <line x1="6" y1="18" x2="18" y2="6" />
+            </svg>
+        </button>
+        <!-- Lista de links replicando a navegação principal para telas pequenas -->
+        <ul class="mobile-menu__list">
+            <li><a href="index.html" class="mobile-menu__link">Home</a></li>
+            <li><a href="catalogo.html" class="mobile-menu__link">Catálogo</a></li>
+            <li><a href="index.html#sobre" class="mobile-menu__link">Sobre</a></li>
+            <li><a href="index.html#contato" class="mobile-menu__link">Contato</a></li>
+        </ul>
+    </nav>
+
+    <!-- Conteúdo principal da página de cadastro -->
+    <main id="conteudo-principal">
+
+        <!-- Seção que centraliza o card de cadastro na tela -->
+        <section class="auth-section" aria-labelledby="auth-title">
+            <!-- Card contendo o formulário de criação de conta -->
+            <div class="auth-card">
+
+                <!-- Título principal da página de cadastro -->
+                <h1 id="auth-title" class="auth-card__title">Criar Conta</h1>
+                <!-- Subtítulo explicando o benefício de se cadastrar -->
+                <p class="auth-card__subtitle">Cadastre-se e ganhe 10% de desconto na primeira compra.</p>
+
+                <!-- Formulário de cadastro de conta -->
+                <form id="cadastro-form" class="auth-form" novalidate>
+
+                    <!-- Campo de nome completo -->
+                    <div class="form-group">
+                        <!-- Rótulo associado ao campo de nome -->
+                        <label for="cadastro-nome" class="form-label">Nome completo</label>
+                        <!-- Input de texto para o nome completo, obrigatório -->
+                        <input type="text" id="cadastro-nome" name="nome" class="form-input" autocomplete="name"
+                            required>
+                        <!-- Espaço reservado para mensagem de erro do campo nome -->
+                        <span class="form-error" id="erro-nome" role="alert"></span>
+                    </div>
+
+                    <!-- Campo de email -->
+                    <div class="form-group">
+                        <!-- Rótulo associado ao campo de email -->
+                        <label for="cadastro-email" class="form-label">Email</label>
+                        <!-- Input de email com validação nativa do navegador -->
+                        <input type="email" id="cadastro-email" name="email" class="form-input" autocomplete="email"
+                            required>
+                        <!-- Espaço reservado para mensagem de erro do campo email -->
+                        <span class="form-error" id="erro-email" role="alert"></span>
+                    </div>
+
+                    <!-- Campo de senha com botão de mostrar/ocultar -->
+                    <div class="form-group">
+                        <!-- Rótulo associado ao campo de senha -->
+                        <label for="cadastro-senha" class="form-label">Senha</label>
+                        <!-- Wrapper que agrupa o input e o botão de visibilidade -->
+                        <div class="input-wrapper">
+                            <!-- Input de senha com mínimo de 6 caracteres -->
+                            <input type="password" id="cadastro-senha" name="senha" class="form-input"
+                                autocomplete="new-password" minlength="6" required>
+                            <!-- Botão que alterna a visibilidade da senha digitada -->
+                            <button type="button" class="input-wrapper__toggle js-toggle-password"
+                                data-target="cadastro-senha" aria-label="Mostrar senha">
+                                <!-- Ícone de olho representando a ação de visualizar -->
+                                <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                                    stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <!-- Texto de apoio explicando o requisito mínimo da senha -->
+                        <span class="form-hint">Mínimo de 6 caracteres.</span>
+                        <!-- Espaço reservado para mensagem de erro do campo senha -->
+                        <span class="form-error" id="erro-senha" role="alert"></span>
+                    </div>
+
+                    <!-- Campo de confirmação de senha -->
+                    <div class="form-group">
+                        <!-- Rótulo associado ao campo de confirmação de senha -->
+                        <label for="cadastro-senha-confirma" class="form-label">Confirmar senha</label>
+                        <!-- Wrapper que agrupa o input e o botão de visibilidade -->
+                        <div class="input-wrapper">
+                            <!-- Input de confirmação de senha -->
+                            <input type="password" id="cadastro-senha-confirma" name="senhaConfirma" class="form-input"
+                                autocomplete="new-password" minlength="6" required>
+                            <!-- Botão que alterna a visibilidade da confirmação de senha -->
+                            <button type="button" class="input-wrapper__toggle js-toggle-password"
+                                data-target="cadastro-senha-confirma" aria-label="Mostrar senha">
+                                <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                                    stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <!-- Espaço reservado para mensagem de erro da confirmação de senha -->
+                        <span class="form-error" id="erro-senha-confirma" role="alert"></span>
+                    </div>
+
+                    <!-- Grupo do checkbox de aceite dos termos de uso -->
+                    <div class="form-checkbox-group">
+                        <!-- Checkbox de concordância com os termos, obrigatório -->
+                        <input type="checkbox" id="cadastro-termos" name="termos" required>
+                        <!-- Rótulo do checkbox com link para os termos de uso -->
+                        <label for="cadastro-termos">Li e aceito os <a href="#" class="footer__link">Termos de Uso</a> e
+                            a <a href="#" class="footer__link">Política de Privacidade</a>.</label>
+                    </div>
+                    <!-- Espaço reservado para mensagem de erro do checkbox de termos -->
+                    <span class="form-error" id="erro-termos" role="alert"></span>
+
+                    <!-- Botão de envio do formulário de cadastro -->
+                    <button type="submit" class="btn btn--primary btn--full">Criar Conta</button>
+
+                    <!-- Mensagem de feedback geral do formulário, atualizada via JavaScript -->
+                    <p id="cadastro-feedback" class="newsletter-feedback" role="status" aria-live="polite"></p>
+                </form>
+
+                <!-- Texto de rodapé do card oferecendo o link para quem já possui conta -->
+                <p class="auth-card__footer">Já tem uma conta? <a href="login.html" class="footer__link">Entrar</a></p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé do site com informações institucionais -->
+    <footer class="footer" id="contato">
+        <!-- Container interno do rodapé organizado em colunas -->
+        <div class="footer__container">
+
+            <!-- Coluna com marca e descrição curta -->
+            <div class="footer__col">
+                <p class="footer__logo">FitWear</p>
+                <p class="footer__text">Moda fitness feminina com conforto, resistência e estilo para todas as idades.
+                </p>
+            </div>
+
+            <!-- Coluna de links úteis -->
+            <div class="footer__col">
+                <h3 class="footer__heading">Links Úteis</h3>
+                <ul class="footer__list">
+                    <li><a href="index.html" class="footer__link">Home</a></li>
+                    <li><a href="catalogo.html" class="footer__link">Catálogo</a></li>
+                    <li><a href="blog.html" class="footer__link">Blog</a></li>
+                    <li><a href="carrinho.html" class="footer__link">Carrinho</a></li>
+                </ul>
+            </div>
+
+            <!-- Coluna de contato -->
+            <div class="footer__col">
+                <h3 class="footer__heading">Contato</h3>
+                <address class="footer__address">
+                    <p>contato@fitwear.com.br</p>
+                    <p>(11) 99999-0000</p>
+                </address>
+            </div>
+
+            <!-- Coluna de redes sociais e pagamento -->
+            <div class="footer__col">
+                <h3 class="footer__heading">Siga-nos</h3>
+                <div class="footer__social">
+                    <a href="#" class="footer__link" aria-label="Instagram da FitWear">Instagram</a>
+                    <a href="#" class="footer__link" aria-label="TikTok da FitWear">TikTok</a>
+                </div>
+                <h3 class="footer__heading footer__heading--spaced">Pagamento</h3>
+                <p class="footer__text">Pix, Cartão de Crédito e Boleto</p>
+            </div>
+
+        </div>
+        <!-- Linha de copyright ao final do rodapé -->
+        <p class="footer__copyright">© 2026 FitWear. Feito com ❤️ por <a
+                href="https://diegofranciscodasilva.github.io/DiegoPortfolio/" target="blank">Diego.</a></p>
+    </footer>
+
+    <!-- Botão flutuante fixo que direciona para o WhatsApp da loja -->
+    <a href="https://wa.me/5511999990000" target="_blank" rel="noopener noreferrer" class="whatsapp-float"
+        aria-label="Falar com a FitWear no WhatsApp">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+            <path
+                d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 20 12a8 8 0 0 1-8 8z" />
+        </svg>
+    </a>
+
+    <!-- Botão flutuante que aparece ao rolar a página, levando de volta ao topo -->
+    <button id="scroll-top-btn" class="scroll-top" aria-label="Voltar ao topo da página">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5" />
+            <polyline points="5 12 12 5 19 12" />
+        </svg>
+    </button>
+
+    <!-- Importa o arquivo JavaScript principal ao final do body para não bloquear a renderização -->
+    <script src="./assets/js/script.js" defer></script>
+</body>
+
+</html>
